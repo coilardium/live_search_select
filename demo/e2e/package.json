@@ -1,0 +1,11 @@
+{
+  "name": "live-search-select-demo-e2e",
+  "private": true,
+  "description": "Browser smoke tests for the live_search_select demo (dev only, not part of the Hex package).",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

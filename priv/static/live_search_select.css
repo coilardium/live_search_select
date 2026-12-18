@@ -1,0 +1,324 @@
+/*
+ * live_search_select: default theme.
+ *
+ * Optional. Without it the select still works (the list is hidden until
+ * opened) but is unstyled. Every selector is wrapped in :where(), so it has
+ * zero specificity: any rule of yours wins without !important.
+ *
+ * Tune it with the --lss-* variables, on .lss-root or any ancestor:
+ *
+ *   .lss-root { --lss-accent: #0f766e; --lss-radius: 0; }
+ *
+ * Dark mode follows prefers-color-scheme, and a data-theme="dark" or
+ * data-theme="light" attribute on an ancestor (e.g. <html>) overrides it.
+ */
+
+/* ---- variables: light (default) ---- */
+
+:where(.lss-root) {
+  --lss-bg: #ffffff;
+  --lss-fg: #1f2937;
+  --lss-muted: #6b7280;
+  --lss-border: #d1d5db;
+  --lss-accent: #4f46e5;
+  --lss-active-bg: #e0e7ff;
+  --lss-selected-bg: #f5f7ff;
+  --lss-chip-bg: #f3f4f6;
+  --lss-hover-bg: rgb(0 0 0 / 0.06);
+  --lss-error: #dc2626;
+  --lss-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+
+  --lss-radius: 0.5rem;
+  --lss-font-size: 0.9375rem;
+  --lss-dropdown-max-height: 16rem;
+  --lss-z-index: 50;
+  --lss-gap: 0.25rem;
+  --lss-padding-x: 0.625rem;
+  --lss-padding-y: 0.375rem;
+  --lss-option-padding-x: 0.75rem;
+  --lss-option-padding-y: 0.5rem;
+}
+
+/* ---- variables: dark ---- */
+
+@media (prefers-color-scheme: dark) {
+  :where(.lss-root) {
+    --lss-bg: #1f2430;
+    --lss-fg: #e5e7eb;
+    --lss-muted: #9ca3af;
+    --lss-border: #3f4656;
+    --lss-accent: #818cf8;
+    --lss-active-bg: #3a4170;
+    --lss-selected-bg: #262b40;
+    --lss-chip-bg: #2d3341;
+    --lss-hover-bg: rgb(255 255 255 / 0.08);
+    --lss-error: #f87171;
+    --lss-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+}
+
+:where([data-theme="dark"] .lss-root) {
+  --lss-bg: #1f2430;
+  --lss-fg: #e5e7eb;
+  --lss-muted: #9ca3af;
+  --lss-border: #3f4656;
+  --lss-accent: #818cf8;
+  --lss-active-bg: #3a4170;
+  --lss-selected-bg: #262b40;
+  --lss-chip-bg: #2d3341;
+  --lss-hover-bg: rgb(255 255 255 / 0.08);
+  --lss-error: #f87171;
+  --lss-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+/* An app forced to light while the OS is dark. */
+@media (prefers-color-scheme: dark) {
+  :where([data-theme="light"] .lss-root) {
+    --lss-bg: #ffffff;
+    --lss-fg: #1f2937;
+    --lss-muted: #6b7280;
+    --lss-border: #d1d5db;
+    --lss-accent: #4f46e5;
+    --lss-active-bg: #e0e7ff;
+    --lss-selected-bg: #f5f7ff;
+    --lss-chip-bg: #f3f4f6;
+    --lss-hover-bg: rgb(0 0 0 / 0.06);
+    --lss-error: #dc2626;
+    --lss-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+}
+
+/* ---- layout ---- */
+
+:where(.lss-root) {
+  position: relative;
+  font-size: var(--lss-font-size);
+  color: var(--lss-fg);
+}
+
+:where(.lss-label) {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+:where(.lss-control) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lss-gap);
+  min-height: 2.5em;
+  box-sizing: border-box;
+  padding: var(--lss-padding-y) var(--lss-padding-x);
+  background: var(--lss-bg);
+  border: 1px solid var(--lss-border);
+  border-radius: var(--lss-radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+:where(.lss-control:focus-within) {
+  border-color: var(--lss-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lss-accent) 25%, transparent);
+}
+
+:where(.lss-input) {
+  flex: 1 1 6em;
+  min-width: 0;
+  margin: 0;
+  padding: 0.125rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+:where(.lss-input::placeholder) {
+  color: var(--lss-muted);
+}
+
+/* A saved value the lookup could not find (shown by its raw value). */
+:where(.lss-input[data-missing]) {
+  color: var(--lss-error);
+  text-decoration: underline wavy var(--lss-error);
+  text-underline-offset: 3px;
+}
+
+/* ---- chips (multiple) ---- */
+
+:where(.lss-chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  max-width: 100%;
+  padding: 0.0625rem 0.125rem 0.0625rem 0.5rem;
+  background: var(--lss-chip-bg);
+  border-radius: calc(var(--lss-radius) - 0.125rem);
+  font-size: 0.875em;
+  line-height: 1.6;
+}
+
+:where(.lss-chip-label) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.lss-chip[data-missing]) {
+  color: var(--lss-error);
+  outline: 1px dashed var(--lss-error);
+}
+
+/* ---- icon buttons: chip remove, clear, toggle ---- */
+
+:where(.lss-chip-remove, .lss-clear, .lss-toggle) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: calc(var(--lss-radius) - 0.125rem);
+  background: transparent;
+  color: var(--lss-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+:where(.lss-chip-remove) {
+  padding: 0.125rem;
+}
+
+:where(.lss-chip-remove:hover, .lss-clear:hover, .lss-toggle:hover) {
+  background: var(--lss-hover-bg);
+  color: var(--lss-fg);
+}
+
+:where(.lss-chip-remove:focus-visible, .lss-clear:focus-visible) {
+  outline: 2px solid var(--lss-accent);
+  outline-offset: 1px;
+}
+
+:where(.lss-icon) {
+  display: block;
+  transition: transform 0.15s;
+}
+
+:where(.lss-root[data-open] .lss-toggle .lss-icon) {
+  transform: rotate(180deg);
+}
+
+/* ---- dropdown ---- */
+
+/* Shown and hidden by the `hidden` attribute; the theme never sets display. */
+:where(.lss-dropdown) {
+  position: absolute;
+  /* top: auto keeps the list right under the control, above any error text. */
+  margin-top: 0.25rem;
+  left: 0;
+  right: 0;
+  z-index: var(--lss-z-index);
+  box-sizing: border-box;
+  max-height: var(--lss-dropdown-max-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 0;
+  background: var(--lss-bg);
+  border: 1px solid var(--lss-border);
+  border-radius: var(--lss-radius);
+  box-shadow: var(--lss-shadow);
+}
+
+:where(.lss-dropdown[hidden]) {
+  display: none;
+}
+
+:where(.lss-dropdown ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.lss-option) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: var(--lss-option-padding-y) var(--lss-option-padding-x);
+  cursor: pointer;
+}
+
+:where(.lss-option[data-selected]) {
+  background: var(--lss-selected-bg);
+  box-shadow: inset 3px 0 0 var(--lss-accent);
+  font-weight: 600;
+}
+
+:where(.lss-option[data-active]) {
+  background: var(--lss-active-bg);
+}
+
+:where(.lss-option[data-disabled]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:where(.lss-option-hint) {
+  flex: none;
+  color: var(--lss-muted);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+/* ---- status and errors ---- */
+
+:where(.lss-status) {
+  padding: var(--lss-option-padding-y) var(--lss-option-padding-x);
+  color: var(--lss-muted);
+  font-size: 0.85em;
+}
+
+:where(.lss-status:empty) {
+  display: none;
+}
+
+:where(.lss-status[data-status="error"]) {
+  color: var(--lss-error);
+}
+
+:where(.lss-root[data-loading] .lss-status) {
+  font-style: italic;
+}
+
+:where(.lss-root[data-invalid] .lss-control) {
+  border-color: var(--lss-error);
+}
+
+:where(.lss-root[data-invalid] .lss-control:focus-within) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--lss-error) 25%, transparent);
+}
+
+:where(.lss-error) {
+  margin: 0.25rem 0 0;
+  color: var(--lss-error);
+  font-size: 0.85em;
+}
+
+/* ---- disabled ---- */
+
+:where(.lss-root[data-disabled] .lss-control) {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+:where(.lss-root[data-disabled] .lss-input, .lss-root[data-disabled] button) {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.lss-control, .lss-icon) {
+    transition: none;
+  }
+}
