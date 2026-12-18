@@ -28,8 +28,6 @@ def deps do
 end
 ```
 
-> Not on Hex yet. Until it is, use `{:live_search_select, github: "coilardium/live_search_select"}` or a `path:`.
-
 Your project must compile colocated hooks. A Phoenix 1.8 app already does: check that
 `mix.exs` has `compilers: [:phoenix_live_view] ++ Mix.compilers()`, and that the esbuild config
 has `NODE_PATH` including `Mix.Project.build_path()`.
